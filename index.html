@@ -3,640 +3,494 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="icon-apple-touch.png">
+<link rel="icon" href="images/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="images/icon-apple-touch.png">
 <title>Shay Maudsley | Portfolio</title>
 <style>
-
 html{scroll-behavior:smooth;}
 body{margin:0;}
 
 .smx{
-
   --ink:#17294C;--navy:#1E3362;--slate:#46556E;--steel:#6B7890;
-
   --gold:#ED9B27;--gold-soft:#F4B24A;--gold-ink:#A8620C;--gold-wash:#FCEFD2;--deep:#2A4A78;
-
   --sky:#A9C4EA;--sky-soft:#D7E5F7;--mist:#EDF3FB;--mist-2:#F6F9FD;--hair:#DCE5F0;--white:#FFFFFF;
-
   --display:'Outfit','Avenir Next','Segoe UI',Arial,sans-serif;
-
   --body:'Figtree','Segoe UI',Helvetica,Arial,sans-serif;
-
   font-family:var(--body);color:var(--ink);background:var(--white);line-height:1.55;-webkit-font-smoothing:antialiased;
-
 }
 
 .smx *{margin:0;padding:0;box-sizing:border-box;}
-
 .smx img,.smx svg{display:block;max-width:100%;}
-
 .smx a{color:inherit;text-decoration:none;}
-
 .smx a:focus-visible,.smx summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px;}
-
 .smx .wrap{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));}
-
 .smx h1,.smx h2,.smx h3{font-family:var(--display);text-wrap:balance;}
-
 .smx .cap{font-family:var(--display);font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;}
 
-
-
 /* HERO */
-
 .smx .hero{position:relative;display:flex;flex-direction:column;background:var(--deep);overflow:hidden;}
-
 .smx .media{position:relative;display:block;line-height:0;}
-
 .smx .media img{width:100%;height:auto;max-height:520px;object-fit:cover;object-position:50% 15%;}
-
 .smx .media .hd{display:none;}
-
 .smx .media::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(rgba(44,70,104,0),var(--deep));}
-
 .smx .scrim{display:none;}
-
 .smx .hero .wrap{position:relative;z-index:2;width:100%;}
-
 .smx .txt{min-width:0;padding-block:4px 36px;color:var(--white);}
-
 .smx .eyebrow{color:var(--gold-soft);}
-
 .smx .hero h1{font-size:18px;font-weight:600;color:var(--white);margin-top:14px;letter-spacing:.02em;}
-
 .smx .statement{font-family:var(--display);font-size:clamp(34px,9vw,52px);font-weight:700;line-height:1.04;letter-spacing:-.02em;color:var(--white);margin-top:10px;text-wrap:balance;text-shadow:0 2px 18px rgba(16,30,56,.25);}
-
 .smx .statement i{font-style:normal;color:var(--gold-soft);}
-
 .smx .role{font-size:17px;font-weight:500;color:#EEF3FA;margin-top:20px;max-width:540px;}
-
 .smx .role b{color:var(--white);font-weight:700;}
-
 .smx .role .more{display:none;}
-
 .smx .hrow{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:28px;}
-
 .smx .hbtn{display:inline-flex;align-items:center;font-family:var(--display);font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--white);background:var(--ink);border-left:4px solid var(--gold);padding:15px 26px;transition:background .15s ease;}
-
 .smx .hbtn:hover{background:var(--navy);}
-
 .smx .stat{display:flex;align-items:baseline;gap:12px;}
-
 .smx .stat .n{font-family:var(--display);font-size:34px;font-weight:700;line-height:1;color:var(--white);}
-
 .smx .stat .n i{font-style:normal;color:var(--gold-soft);}
-
 .smx .stat .l{font-size:13.5px;color:#E4ECF6;line-height:1.35;max-width:210px;}
-
 .smx .band{background:var(--white);border-bottom:1px solid var(--hair);}
 
-
-
-/* pillars (mirrors banner icon row) */
-
+/* PILLARS */
 .smx .pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 8px;padding-block:30px 34px;}
-
 .smx .pillar{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;}
-
 .smx .ico{position:relative;width:52px;height:52px;}
-
 .smx .ico::before{content:"";position:absolute;right:-4px;top:4px;width:34px;height:34px;border-radius:50%;background:var(--sky-soft);opacity:.85;}
-
 .smx .ico svg{position:relative;width:52px;height:52px;}
-
 .smx .pillar .cap{font-size:11px;letter-spacing:.17em;color:var(--ink);line-height:1.45;}
 
-
-
 /* NAV */
-
 .smx .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--hair);}
-
 .smx .nav .row{display:flex;max-width:1040px;margin:0 auto;padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px));overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;}
-
 .smx .nav .row::-webkit-scrollbar{display:none;}
-
 .smx .nav a{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:16px 16px;white-space:nowrap;color:var(--slate);position:relative;transition:color .15s ease;}
-
 .smx .nav a::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sky);transition:background .15s ease;}
-
 .smx .nav a .cap{font-size:11.5px;letter-spacing:.14em;}
-
 .smx .nav a:hover,.smx .nav a.active{color:var(--ink);}
-
 .smx .nav a:hover::before,.smx .nav a.active::before{background:var(--gold);}
-
 .smx .nav a.active::after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:2px;background:var(--gold);border-radius:2px;}
 
-
-
 /* SECTIONS */
-
 .smx .sec{padding-block:64px;scroll-margin-top:58px;background:var(--white);}
-
 .smx .sec.alt{background:var(--mist-2);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);}
-
 .smx .lead{display:flex;align-items:center;gap:12px;color:var(--gold-ink);margin-bottom:12px;}
-
 .smx .lead::before{content:"";width:28px;height:2px;background:var(--gold);border-radius:2px;}
-
 .smx .sec h2{font-size:clamp(26px,4.4vw,36px);font-weight:700;letter-spacing:-.015em;line-height:1.15;max-width:760px;}
-
 .smx .lede{font-size:17.5px;color:var(--slate);max-width:700px;margin-top:14px;}
-
 .smx .subhead{display:flex;align-items:center;gap:14px;color:var(--ink);margin:46px 0 18px;}
-
 .smx .subhead::after{content:"";flex:1;height:1px;background:var(--hair);}
 
-
-
-/* where I come in */
-
+/* WHERE I COME IN */
 .smx .points{display:grid;grid-template-columns:1fr;gap:12px;margin-top:30px;}
-
 .smx .point{position:relative;padding:18px 18px 18px 44px;background:var(--mist-2);border:1px solid var(--hair);border-radius:14px;font-size:15.5px;color:var(--slate);}
-
 .smx .point::before{content:"";position:absolute;left:18px;top:25px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--gold-wash);}
-
 .smx .point b{color:var(--ink);font-weight:700;}
-
 .smx .thread{display:flex;gap:14px;align-items:flex-start;margin-top:22px;padding:20px 22px;border-radius:16px;background:linear-gradient(120deg,var(--mist) 0%,var(--sky-soft) 100%);color:var(--ink);}
-
 .smx .thread svg{width:22px;height:22px;flex-shrink:0;color:var(--gold);margin-top:2px;}
-
 .smx .thread .t{font-family:var(--display);font-size:18px;font-weight:500;line-height:1.45;}
 
-
-
-/* impact */
-
+/* IMPACT */
 .smx .metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:30px;}
-
 .smx .metric{background:var(--white);border:1px solid var(--hair);border-radius:16px;padding:22px 20px;}
-
 .smx .metric .n{font-family:var(--display);font-size:clamp(34px,6vw,44px);font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;}
-
 .smx .metric .n i{font-style:normal;color:var(--gold);font-size:.62em;margin-left:1px;}
-
 .smx .metric .l{font-size:14px;color:var(--slate);margin-top:10px;line-height:1.4;}
-
 .smx .proofbar{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:16px 20px;background:var(--white);border:1px solid var(--hair);border-radius:14px;font-size:15px;color:var(--slate);}
-
 .smx .proofbar svg{width:20px;height:20px;color:var(--gold);flex-shrink:0;margin-top:1px;}
-
 .smx .proofbar b{color:var(--ink);}
-
 .smx .note{font-size:12.5px;color:var(--steel);margin-top:14px;}
-
 .smx .resources{display:flex;flex-direction:column;gap:18px;margin-top:26px;padding:22px;border-radius:16px;background:var(--white);border:1px solid var(--hair);}
-
 .smx .resources .cap{font-size:11px;color:var(--gold-ink);}
-
 .smx .resources h3{font-size:20px;font-weight:600;margin:6px 0 4px;}
-
 .smx .resources p{font-size:14.5px;color:var(--slate);max-width:560px;}
-
 .smx .dls{display:flex;flex-wrap:wrap;gap:10px;}
-
 .smx .dl{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);border:1.5px solid var(--sky);background:var(--mist-2);border-radius:999px;padding:10px 18px;transition:border-color .15s ease,background .15s ease;}
-
 .smx .dl svg{width:15px;height:15px;color:var(--gold);}
-
 .smx .dl:hover{border-color:var(--gold);background:var(--gold-wash);}
 
-
-
-/* what I do */
-
+/* WHAT I DO */
 .smx .capgrid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:30px;}
-
 .smx .capcard{display:flex;flex-direction:column;gap:10px;padding:22px;background:var(--white);border:1px solid var(--hair);border-radius:16px;}
-
 .smx .capcard .ico{width:46px;height:46px;}
-
 .smx .capcard .ico svg{width:46px;height:46px;}
-
 .smx .capcard .ico::before{width:30px;height:30px;}
-
 .smx .capcard h3{font-size:19px;font-weight:600;line-height:1.25;margin-top:4px;}
-
 .smx .capcard p{font-size:14.5px;color:var(--slate);flex:1;}
-
 .smx .capline{font-size:12.5px;color:var(--steel);padding-top:12px;border-top:1px solid var(--hair);}
 
-
-
-/* selected work */
-
+/* SELECTED WORK */
 .smx .quad{display:grid;grid-template-columns:1fr;gap:16px;}
-
 .smx .qcard{display:flex;flex-direction:column;padding:24px;background:var(--white);border:1px solid var(--hair);border-radius:18px;min-width:0;}
-
 .smx .qcard .fn{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--gold-ink);}
-
 .smx .qcard .fn::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);}
-
 .smx .qcard h3{font-size:21px;font-weight:600;line-height:1.25;letter-spacing:-.01em;margin:10px 0 10px;}
-
 .smx .qcard p{font-size:14.5px;color:var(--slate);flex:1;margin-bottom:18px;}
-
 .smx .qm{display:flex;flex-wrap:wrap;gap:12px 24px;padding-top:16px;border-top:1px solid var(--hair);}
-
 .smx .qm span{font-size:12.5px;color:var(--steel);line-height:1.3;}
-
 .smx .qm b{display:block;font-family:var(--display);font-size:22px;font-weight:700;color:var(--ink);letter-spacing:-.01em;margin-bottom:2px;font-variant-numeric:tabular-nums;}
-
 .smx .qm b i{font-style:normal;color:var(--gold);font-size:.62em;}
-
 .smx .proofline{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;font-weight:600;color:var(--navy);}
-
 .smx .proofline svg{width:15px;height:15px;color:var(--gold);flex-shrink:0;}
-
 .smx .vdef{font-size:15px;color:var(--slate);max-width:680px;margin:-6px 0 18px;}
-
 .smx .moreproof summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px;background:var(--white);border:1px solid var(--hair);border-radius:14px;color:var(--ink);}
-
 .smx .moreproof summary .cap{font-size:12px;letter-spacing:.14em;}
-
 .smx .moreproof summary::-webkit-details-marker{display:none;}
-
 .smx .moreproof summary::after{content:"+";font-family:var(--display);font-size:22px;line-height:1;color:var(--gold);}
-
 .smx .moreproof[open] summary::after{content:"\2212";}
-
 .smx .moreproof[open] summary{border-radius:14px 14px 0 0;}
-
 .smx .compactproof{display:grid;grid-template-columns:1fr;gap:10px;padding:14px;background:var(--white);border:1px solid var(--hair);border-top:0;border-radius:0 0 14px 14px;}
-
 .smx .compactitem{padding:15px 16px;background:var(--mist-2);border-radius:10px;}
-
 .smx .compactitem .co{font-size:10.5px;color:var(--gold-ink);margin-bottom:5px;}
-
 .smx .compactitem p{font-size:14px;color:var(--slate);}
-
 .smx .compactitem b{color:var(--ink);}
 
-
-
-/* CTA */
-
+/* CONTACT */
 .smx .cta{position:relative;overflow:hidden;scroll-margin-top:58px;background:radial-gradient(60% 120% at 85% 10%,var(--gold-wash) 0%,rgba(252,239,210,0) 60%),linear-gradient(160deg,var(--mist) 0%,var(--sky-soft) 100%);}
-
 .smx .cta .wrap{position:relative;padding-block:68px;text-align:center;}
-
 .smx .cta .cap{color:var(--gold-ink);}
-
 .smx .cta .pre{font-size:16px;color:var(--slate);max-width:600px;margin:14px auto 0;}
-
 .smx .cta h2{font-size:clamp(26px,4.6vw,38px);font-weight:700;letter-spacing:-.015em;line-height:1.15;max-width:760px;margin:16px auto 0;}
-
 .smx .cta h2 .g{color:var(--gold-ink);white-space:nowrap;}
-
 .smx .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:28px;}
-
 .smx .btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--display);font-size:14px;font-weight:600;letter-spacing:.04em;border-radius:999px;padding:13px 24px;transition:transform .15s ease,background .15s ease,box-shadow .15s ease;}
-
 .smx .btn.primary{background:var(--gold);color:var(--ink);box-shadow:0 10px 24px -14px rgba(168,98,12,.8);}
-
 .smx .btn.secondary{background:var(--white);color:var(--ink);border:1.5px solid var(--sky);}
-
 .smx .btn:hover{transform:translateY(-1px);}
-
 .smx .contact{font-size:15px;color:var(--slate);margin-top:18px;user-select:all;}
-
 .smx .foot{padding-block:24px;text-align:center;font-size:12px;letter-spacing:.06em;color:var(--steel);background:var(--white);border-top:1px solid var(--hair);}
-
 .smx .foot b{color:var(--ink);font-weight:600;}
 
-
-
 @media (min-width:720px){
-
   .smx .hero{min-height:clamp(540px,46vw,660px);justify-content:center;}
-
   .smx .media{position:absolute;inset:0;background:#7CA8D3;}
-
   .smx .media::after{display:none;}
-
   .smx .media img{position:absolute;right:0;bottom:0;width:auto;height:100%;max-height:none;max-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%);}
-
   .smx .media .hd{display:block;}
-
   .smx .media .hm{display:none;}
-
   .smx .scrim{display:block;position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,41,76,.66) 0%,rgba(30,51,98,.46) 36%,rgba(30,51,98,.12) 54%,rgba(30,51,98,0) 64%);}
-
   .smx .txt{max-width:640px;padding-block:72px;}
-
   .smx .statement{font-size:clamp(38px,4.3vw,56px);}
-
   .smx .statement span{display:block;}
-
   .smx .role .more{display:inline;}
-
   .smx .pillars{grid-template-columns:repeat(4,1fr);gap:0;padding-block:28px 40px;}
-
   .smx .pillar + .pillar{border-left:1px solid var(--hair);}
-
   .smx .points{grid-template-columns:repeat(2,1fr);}
-
   .smx .metrics{grid-template-columns:repeat(4,1fr);}
-
   .smx .capgrid{grid-template-columns:repeat(2,1fr);}
-
   .smx .quad.two{grid-template-columns:repeat(2,1fr);}
-
   .smx .quad.three{grid-template-columns:repeat(3,1fr);}
-
   .smx .compactproof{grid-template-columns:repeat(2,1fr);}
-
   .smx .resources{flex-direction:row;align-items:center;justify-content:space-between;}
-
   .smx .dls{justify-content:flex-end;flex-shrink:0;}
-
 }
 
-@media (min-width:720px) and (max-width:1099px){.smx .media img{right:-20%;}.smx .txt{max-width:560px;}}
+@media (min-width:720px) and (max-width:1099px){
+  .smx .media img{right:-20%;}
+  .smx .txt{max-width:560px;}
+}
 
 @media (min-width:1000px){
-
   .smx .points{grid-template-columns:repeat(3,1fr);}
-
   .smx .capgrid{grid-template-columns:repeat(4,1fr);}
-
 }
 
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.smx *{transition:none!important;}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  .smx *{transition:none!important;}
+}
 
 </style>
 </head>
 <body>
 <div class="smx">
 
-  <header class="hero">
+<header class="hero">
 
-    <div class="media"><img class="hd" src="shay-webflow-mobile.png" alt="Shay Maudsley"><img class="hm" src="shay-webflow-mobile.png" alt="Shay Maudsley"></div>
+  <div class="media">
+    <img class="hd" src="images/shay-webflow-mobile.png" alt="Shay Maudsley">
+    <img class="hm" src="images/shay-webflow-mobile.png" alt="Shay Maudsley">
+  </div>
 
-    <div class="scrim" aria-hidden="true"></div>
+  <div class="scrim" aria-hidden="true"></div>
 
-    <div class="wrap"><div class="txt">
+  <div class="wrap"><div class="txt">
 
-      <div class="eyebrow cap">Program Management &middot; Business Operations</div>
+    <div class="eyebrow cap">Program Management &middot; Business Operations</div>
 
-      <h1>Shay Maudsley</h1>
+    <h1>Shay Maudsley</h1>
 
-      <div class="statement"><span>Align priorities<i>.</i></span> <span>Drive execution<i>.</i></span> <span>Deliver measurable</span> <span>outcomes<i>.</i></span></div>
+    <div class="statement"><span>Align priorities<i>.</i></span> <span>Drive execution<i>.</i></span> <span>Deliver measurable</span> <span>outcomes<i>.</i></span></div>
 
-      <p class="role">Strategy delivers when priorities are clear, stakeholders are aligned, and people are ready to work a new way.<span class="more"> I bring together <b>program management, business operations, enterprise change, and AI adoption</b> to turn strategic priorities into measurable business outcomes.</span></p>
+    <p class="role">Strategy delivers when priorities are clear, stakeholders are aligned, and people are ready to work a new way.<span class="more"> I bring together <b>program management, business operations, enterprise change, and AI adoption</b> to turn strategic priorities into measurable business outcomes.</span></p>
 
-      <div class="hrow"><a class="hbtn" href="#work">View selected work</a><div class="stat"><div class="n">67<i>%</i></div><div class="l">less time to adoption on an AI-enabled rollout</div></div></div>
-
-    </div></div>
-
-  </header>
-
-  <div class="band"><div class="wrap">
-
-      <div class="pillars">
-
-        <div class="pillar"><div class="ico"><svg viewBox="0 0 52 52" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="#1E3362"><rect x="10" y="33" width="7" height="9" rx="1.5"/><rect x="21" y="27" width="7" height="15" rx="1.5"/><rect x="32" y="21" width="7" height="21" rx="1.5"/></g><g stroke="#ED9B27"><path d="M9 25l9-6 7 3 16-11"/><path d="M35 10.5h6.5V17"/></g></svg></div><div class="cap">Program<br>Management</div></div>
-
-        <div class="pillar"><div class="ico"><svg viewBox="0 0 52 52" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="#ED9B27"><path d="M23.6 16.2 14.4 33.8M28.4 16.2l9.2 17.6M17.5 38h17"/></g><g stroke="#1E3362"><circle cx="26" cy="12" r="4.5"/><circle cx="12" cy="38" r="4.5"/><circle cx="40" cy="38" r="4.5"/></g></svg></div><div class="cap">Business<br>Operations</div></div>
-
-        <div class="pillar"><div class="ico"><svg viewBox="0 0 52 52" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="#1E3362"><circle cx="16" cy="23" r="3.6"/><circle cx="26" cy="21" r="3.8"/><circle cx="36" cy="23" r="3.6"/><path d="M10 34c.7-3.4 3-5.4 6-5.4 2 0 3.7.8 4.8 2.3"/><path d="M19.5 34c.8-3.9 3.3-6 6.5-6s5.7 2.1 6.5 6"/><path d="M31.2 30.9c1.1-1.5 2.8-2.3 4.8-2.3 3 0 5.3 2 6 5.4"/></g><g stroke="#ED9B27"><path d="M13 13.5a17 17 0 0 1 26 0"/><path d="M39 13.5l.4-4.4M39 13.5l-4.3.3"/><path d="M39 40.5a17 17 0 0 1-26 0"/><path d="M13 40.5l-.4 4.4M13 40.5l4.3-.3"/></g></svg></div><div class="cap">Enterprise Change<br>&amp; Adoption</div></div>
-
-        <div class="pillar"><div class="ico"><svg viewBox="0 0 52 52" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="#1E3362"><path d="M20 34.5c0-3.4-5-5.6-5-11.6a11 11 0 0 1 22 0c0 6-5 8.2-5 11.6"/><path d="M20.5 38.5h11M22.5 42.5h7"/></g><g stroke="#ED9B27"><path d="M26 5.5v3.5M11.5 11.5l2.5 2.5M40.5 11.5L38 14M6.5 23H10M42 23h3.5"/><path d="M23 27l3 2.5 3-2.5"/></g></svg></div><div class="cap">AI Adoption &amp;<br>Enablement</div></div>
-
-      </div>
+    <div class="hrow"><a class="hbtn" href="#work">View selected work</a><div class="stat"><div class="n">67<i>%</i></div><div class="l">less time to adoption on an AI-enabled rollout</div></div></div>
 
   </div></div>
+</header>
 
+<div class="band"><div class="wrap">
+  <div class="pillars">
 
+    <div class="pillar"><div class="ico"><svg viewBox="0 0 52 52" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="#1E3362"><rect x="10" y="33" width="7" height="9" rx="1.5"/><rect x="21" y="27" width="7" height="15" rx="1.5"/><rect x="32" y="21" width="7" height="21" rx="1.5"/></g><g stroke="#ED9B27"><path d="M9 25l9-6 7 3 16-11"/><path d="M35 10.5h6.5V17"/></g></svg></div><div class="cap">Program<br>Management</div></div>
 
-  <nav class="nav" aria-label="Sections"><div class="row">
+    <div class="pillar"><div class="ico"><svg viewBox="0 0 52 52" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="#ED9B27"><path d="M23.6 16.2 14.4 33.8M28.4 16.2l9.2 17.6M17.5 38h17"/></g><g stroke="#1E3362"><circle cx="26" cy="12" r="4.5"/><circle cx="12" cy="38" r="4.5"/><circle cx="40" cy="38" r="4.5"/></g></svg></div><div class="cap">Business<br>Operations</div></div>
 
-    <a href="#gap"><span class="cap">Where I Come In</span></a>
+    <div class="pillar"><div class="ico"><svg viewBox="0 0 52 52" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="#1E3362"><circle cx="16" cy="23" r="3.6"/><circle cx="26" cy="21" r="3.8"/><circle cx="36" cy="23" r="3.6"/><path d="M10 34c.7-3.4 3-5.4 6-5.4 2 0 3.7.8 4.8 2.3"/><path d="M19.5 34c.8-3.9 3.3-6 6.5-6s5.7 2.1 6.5 6"/><path d="M31.2 30.9c1.1-1.5 2.8-2.3 4.8-2.3 3 0 5.3 2 6 5.4"/></g><g stroke="#ED9B27"><path d="M13 13.5a17 17 0 0 1 26 0"/><path d="M39 13.5l.4-4.4M39 13.5l-4.3.3"/><path d="M39 40.5a17 17 0 0 1-26 0"/><path d="M13 40.5l-.4 4.4M13 40.5l4.3-.3"/></g></svg></div><div class="cap">Enterprise Change<br>&amp; Adoption</div></div>
 
-    <a href="#impact"><span class="cap">Impact at a Glance</span></a>
+    <div class="pillar"><div class="ico"><svg viewBox="0 0 52 52" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="#1E3362"><path d="M20 34.5c0-3.4-5-5.6-5-11.6a11 11 0 0 1 22 0c0 6-5 8.2-5 11.6"/><path d="M20.5 38.5h11M22.5 42.5h7"/></g><g stroke="#ED9B27"><path d="M26 5.5v3.5M11.5 11.5l2.5 2.5M40.5 11.5L38 14M6.5 23H10M42 23h3.5"/><path d="M23 27l3 2.5 3-2.5"/></g></svg></div><div class="cap">AI Adoption &amp;<br>Enablement</div></div>
 
-    <a href="#what"><span class="cap">What I Do</span></a>
+  </div>
+</div></div>
 
-    <a href="#work"><span class="cap">Selected Work</span></a>
+<nav class="nav" aria-label="Sections"><div class="row">
+  <a href="#gap"><span class="cap">Where I Come In</span></a>
+  <a href="#impact"><span class="cap">Impact at a Glance</span></a>
+  <a href="#what"><span class="cap">What I Do</span></a>
+  <a href="#work"><span class="cap">Selected Work</span></a>
+  <a href="#contact"><span class="cap">Let&rsquo;s Talk</span></a>
+</div></nav>
 
-    <a href="#contact"><span class="cap">Let&rsquo;s Talk</span></a>
+<section id="gap" class="sec"><div class="wrap">
 
-  </div></nav>
+  <div class="lead cap">Where I Come In</div>
 
+  <h2>Every strategy needs priorities turned into a plan people can execute</h2>
 
+  <p class="lede">A strategy delivers when priorities are clear, stakeholders are aligned, risks are visible, and people are ready to work a new way. Leaders bring me in to build that structure and see it through to results.</p>
 
-  <section id="gap" class="sec"><div class="wrap">
+  <div class="points">
+    <div class="point"><b>A strategic initiative</b> needs clear priorities, named owners, and a plan that connects the decision to the delivered outcome.</div>
+    <div class="point"><b>An executive</b> needs transparent reporting on projects, performance, risks, and dependencies, and a narrative people remember and act on.</div>
+    <div class="point"><b>A technology rollout</b> needs program management, change management, enablement, and communications working as one plan.</div>
+    <div class="point"><b>A leadership team</b> needs an operating rhythm of business reviews, forums, all-hands, and skip-levels that keeps decisions moving and people informed.</div>
+    <div class="point"><b>Employees</b> need a voice in the change, through change agent networks, office hours, and feedback loops.</div>
+    <div class="point"><b>An AI initiative</b> needs to move past the excitement to everyday use, with prepared teams and new ways of working.</div>
+  </div>
 
-    <div class="lead cap">Where I Come In</div>
+  <div class="thread"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.3L22 9l-5 4.8L18.3 21 12 17.5 5.7 21 7 13.8 2 9l7.1-.7z"/></svg><div class="t">I love shaping the big picture, and I&rsquo;m just as energized rolling up my sleeves to build the programs, operating rhythms, and communications that bring it to life.</div></div>
 
-    <h2>Every strategy needs priorities turned into a plan people can execute</h2>
+</div></section>
 
-    <p class="lede">A strategy delivers when priorities are clear, stakeholders are aligned, risks are visible, and people are ready to work a new way. Leaders bring me in to build that structure and see it through to results.</p>
+<section id="impact" class="sec alt"><div class="wrap">
 
-    <div class="points">
+  <div class="lead cap">Impact at a Glance</div>
 
-      <div class="point"><b>A strategic initiative</b> needs clear priorities, named owners, and a plan that connects the decision to the delivered outcome.</div>
+  <h2>Results at scale, built through hands-on ownership</h2>
 
-      <div class="point"><b>An executive</b> needs transparent reporting on projects, performance, risks, and dependencies, and a narrative people remember and act on.</div>
+  <p class="lede">I&rsquo;ve partnered with CIOs, CTOs, CFOs, founders, and executive leadership teams through growth, transformation, and technology change across cybersecurity, cloud, enterprise software, and fintech.</p>
 
-      <div class="point"><b>A technology rollout</b> needs program management, change management, enablement, and communications working as one plan.</div>
+  <div class="metrics">
+    <div class="metric"><div class="n">15<i>+</i></div><div class="l">C-suite executives supported directly</div></div>
+    <div class="metric"><div class="n">75<i>+</i></div><div class="l">technology SVPs and VPs supported</div></div>
+    <div class="metric"><div class="n">50<i>+</i></div><div class="l">executive forums run end to end</div></div>
+    <div class="metric"><div class="n">150<i>+</i></div><div class="l">technology partners in one feedback operating system</div></div>
+  </div>
 
-      <div class="point"><b>A leadership team</b> needs an operating rhythm of business reviews, forums, all-hands, and skip-levels that keeps decisions moving and people informed.</div>
+  <div class="proofbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><div><b>$6M in renewal savings and 40% lower cloud spend</b>, which enterprise technology adoption at Palo Alto Networks helped unlock.</div></div>
 
-      <div class="point"><b>Employees</b> need a voice in the change, through change agent networks, office hours, and feedback loops.</div>
+  <p class="note">Full sources and methodology are available on request.</p>
 
-      <div class="point"><b>An AI initiative</b> needs to move past the excitement to everyday use, with prepared teams and new ways of working.</div>
-
+  <div class="resources" aria-label="Downloadable resources">
+    <div>
+      <div class="cap">Downloadable Resources</div>
+      <h3>Take the concise version with you</h3>
+      <p>Download a one-page overview of my range or a detailed snapshot of the business impact I have delivered and influenced.</p>
     </div>
 
-    <div class="thread"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.3L22 9l-5 4.8L18.3 21 12 17.5 5.7 21 7 13.8 2 9l7.1-.7z"/></svg><div class="t">I love shaping the big picture, and I&rsquo;m just as energized rolling up my sleeves to build the programs, operating rhythms, and communications that bring it to life.</div></div>
+    <div class="dls">
 
-  </div></section>
+      <a class="dl" href="documents/Shay_Maudsley_FactSheet.pdf" download="Shay_Maudsley_FactSheet.pdf" aria-label="Download Shay Maudsley fact sheet as a PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Fact Sheet</a>
 
-
-
-  <section id="impact" class="sec alt"><div class="wrap">
-
-    <div class="lead cap">Impact at a Glance</div>
-
-    <h2>Results at scale, built through hands-on ownership</h2>
-
-    <p class="lede">I&rsquo;ve partnered with CIOs, CTOs, CFOs, founders, and executive leadership teams through growth, transformation, and technology change across cybersecurity, cloud, enterprise software, and fintech.</p>
-
-    <div class="metrics">
-
-      <div class="metric"><div class="n">15<i>+</i></div><div class="l">C-suite executives supported directly</div></div>
-
-      <div class="metric"><div class="n">75<i>+</i></div><div class="l">technology SVPs and VPs supported</div></div>
-
-      <div class="metric"><div class="n">50<i>+</i></div><div class="l">executive forums run end to end</div></div>
-
-      <div class="metric"><div class="n">150<i>+</i></div><div class="l">technology partners in one feedback operating system</div></div>
+      <a class="dl" href="documents/Shay_Maudsley_Impact_OnePager.pdf" download="Shay_Maudsley_Impact_OnePager.pdf" aria-label="Download Shay Maudsley impact sheet as a PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Impact Sheet</a>
 
     </div>
+  </div>
 
-    <div class="proofbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><div><b>$6M in renewal savings and 40% lower cloud spend</b>, which enterprise technology adoption at Palo Alto Networks helped unlock.</div></div>
+</div></section>
 
-    <p class="note">Full sources and methodology are available on request.</p>
+<section id="what" class="sec"><div class="wrap">
 
-    <div class="resources" aria-label="Downloadable resources">
+  <div class="lead cap">What I Do</div>
 
-      <div><div class="cap">Downloadable Resources</div><h3>Take the concise version with you</h3><p>Download a one-page overview of my range or a detailed snapshot of the business impact I have delivered and influenced.</p></div>
+  <h2>Four disciplines that turn priorities into outcomes</h2>
 
-      <div class="dls">
+  <p class="lede">Sometimes the work is standing up a program and its governance from the ground up. Other times it&rsquo;s building the operating rhythm for a leadership team, preparing employees for a new way of working, or helping an executive communicate the direction. Executive and internal communications run through all four.</p>
 
-        <a class="dl" href="Shay_Maudsley_FactSheet.pdf" download="Shay_Maudsley_FactSheet.pdf" aria-label="Download Shay Maudsley fact sheet as a PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Fact Sheet</a>
+  <div class="capgrid">
 
-        <a class="dl" href="Shay_Maudsley_Impact_OnePager.pdf" download="Shay_Maudsley_Impact_OnePager.pdf" aria-label="Download Shay Maudsley impact sheet as a PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Impact Sheet</a>
+    <div class="capcard"><div class="ico"><svg viewBox="0 0 52 52" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="#1E3362"><rect x="10" y="33" width="7" height="9" rx="1.5"/><rect x="21" y="27" width="7" height="15" rx="1.5"/><rect x="32" y="21" width="7" height="21" rx="1.5"/></g><g stroke="#ED9B27"><path d="M9 25l9-6 7 3 16-11"/><path d="M35 10.5h6.5V17"/></g></svg></div><h3>Program Management</h3><p>Program structure, governance, decision rights, risk and dependency tracking, and executive reporting that keep complex initiatives moving from decision to delivery.</p><div class="capline">Governance &middot; Risk &middot; Reporting</div></div>
 
-      </div>
+    <div class="capcard"><div class="ico"><svg viewBox="0 0 52 52" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="#ED9B27"><path d="M23.6 16.2 14.4 33.8M28.4 16.2l9.2 17.6M17.5 38h17"/></g><g stroke="#1E3362"><circle cx="26" cy="12" r="4.5"/><circle cx="12" cy="38" r="4.5"/><circle cx="40" cy="38" r="4.5"/></g></svg></div><h3>Business Operations</h3><p>Operating cadence, planning and prioritization, business reviews, leadership forums, and the executive narratives that keep an organization aligned on its priorities.</p><div class="capline">Cadence &middot; Planning &middot; Reviews</div></div>
 
+    <div class="capcard"><div class="ico"><svg viewBox="0 0 52 52" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="#1E3362"><circle cx="16" cy="23" r="3.6"/><circle cx="26" cy="21" r="3.8"/><circle cx="36" cy="23" r="3.6"/><path d="M19.5 34c.8-3.9 3.3-6 6.5-6s5.7 2.1 6.5 6"/></g><g stroke="#ED9B27"><path d="M13 13.5a17 17 0 0 1 26 0"/><path d="M39 40.5a17 17 0 0 1-26 0"/></g></svg></div><h3>Enterprise Change &amp; Adoption</h3><p>Stakeholder mapping, change impact and readiness assessments, change agent networks, training, and reinforcement that move people from awareness to adoption.</p><div class="capline">Readiness &middot; Change agents &middot; Reinforcement</div></div>
+
+    <div class="capcard"><div class="ico"><svg viewBox="0 0 52 52" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="#1E3362"><path d="M20 34.5c0-3.4-5-5.6-5-11.6a11 11 0 0 1 22 0c0 6-5 8.2-5 11.6"/><path d="M20.5 38.5h11M22.5 42.5h7"/></g><g stroke="#ED9B27"><path d="M26 5.5v3.5M11.5 11.5l2.5 2.5M40.5 11.5L38 14M6.5 23H10M42 23h3.5"/></g></svg></div><h3>AI Adoption &amp; Enablement</h3><p>Preparing teams for AI, building AI-enabled onboarding and support, coaching prompt workflows, and measuring adoption until new ways of working become everyday value.</p><div class="capline">AI workflows &middot; Enablement &middot; Measurement</div></div>
+
+  </div>
+
+</div></section>
+
+<section id="work" class="sec alt"><div class="wrap">
+
+  <div class="lead cap">Selected Work</div>
+
+  <h2>Programs, operations, and change that delivered results</h2>
+
+  <p class="lede">A focused set of examples across program execution, business operations, enterprise change, AI adoption, and executive communications.</p>
+
+  <div class="subhead cap">Program Execution &amp; Business Operations</div>
+
+  <div class="quad two">
+
+    <div class="qcard">
+      <div class="fn cap">Visa &middot; Partner Experience</div>
+      <h3>A Voice of the Client operating system across 150+ partners</h3>
+      <p>Directing business operations programs for a 1,200-person global engineering organization, I established a Voice of the Client operating system across 150+ technology partners, surfacing the functionality, process, and documentation changes behind faster onboarding and fewer defects.</p>
+      <div class="qm"><span><b>75<i>%</i></b>faster partner onboarding</span><span><b>50<i>%</i></b>fewer partner-reported defects</span><span><b>150+</b>technology partners</span></div>
+      <div class="proofline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Results reached in the first year</div>
     </div>
 
-  </div></section>
-
-
-
-  <section id="what" class="sec"><div class="wrap">
-
-    <div class="lead cap">What I Do</div>
-
-    <h2>Four disciplines that turn priorities into outcomes</h2>
-
-    <p class="lede">Sometimes the work is standing up a program and its governance from the ground up. Other times it&rsquo;s building the operating rhythm for a leadership team, preparing employees for a new way of working, or helping an executive communicate the direction. Executive and internal communications run through all four.</p>
-
-    <div class="capgrid">
-
-      <div class="capcard"><div class="ico"><svg viewBox="0 0 52 52" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="#1E3362"><rect x="10" y="33" width="7" height="9" rx="1.5"/><rect x="21" y="27" width="7" height="15" rx="1.5"/><rect x="32" y="21" width="7" height="21" rx="1.5"/></g><g stroke="#ED9B27"><path d="M9 25l9-6 7 3 16-11"/><path d="M35 10.5h6.5V17"/></g></svg></div><h3>Program Management</h3><p>Program structure, governance, decision rights, risk and dependency tracking, and executive reporting that keep complex initiatives moving from decision to delivery.</p><div class="capline">Governance &middot; Risk &middot; Reporting</div></div>
-
-      <div class="capcard"><div class="ico"><svg viewBox="0 0 52 52" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="#ED9B27"><path d="M23.6 16.2 14.4 33.8M28.4 16.2l9.2 17.6M17.5 38h17"/></g><g stroke="#1E3362"><circle cx="26" cy="12" r="4.5"/><circle cx="12" cy="38" r="4.5"/><circle cx="40" cy="38" r="4.5"/></g></svg></div><h3>Business Operations</h3><p>Operating cadence, planning and prioritization, business reviews, leadership forums, and the executive narratives that keep an organization aligned on its priorities.</p><div class="capline">Cadence &middot; Planning &middot; Reviews</div></div>
-
-      <div class="capcard"><div class="ico"><svg viewBox="0 0 52 52" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="#1E3362"><circle cx="16" cy="23" r="3.6"/><circle cx="26" cy="21" r="3.8"/><circle cx="36" cy="23" r="3.6"/><path d="M19.5 34c.8-3.9 3.3-6 6.5-6s5.7 2.1 6.5 6"/></g><g stroke="#ED9B27"><path d="M13 13.5a17 17 0 0 1 26 0"/><path d="M39 40.5a17 17 0 0 1-26 0"/></g></svg></div><h3>Enterprise Change &amp; Adoption</h3><p>Stakeholder mapping, change impact and readiness assessments, change agent networks, training, and reinforcement that move people from awareness to adoption.</p><div class="capline">Readiness &middot; Change agents &middot; Reinforcement</div></div>
-
-      <div class="capcard"><div class="ico"><svg viewBox="0 0 52 52" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="#1E3362"><path d="M20 34.5c0-3.4-5-5.6-5-11.6a11 11 0 0 1 22 0c0 6-5 8.2-5 11.6"/><path d="M20.5 38.5h11M22.5 42.5h7"/></g><g stroke="#ED9B27"><path d="M26 5.5v3.5M11.5 11.5l2.5 2.5M40.5 11.5L38 14M6.5 23H10M42 23h3.5"/></g></svg></div><h3>AI Adoption &amp; Enablement</h3><p>Preparing teams for AI, building AI-enabled onboarding and support, coaching prompt workflows, and measuring adoption until new ways of working become everyday value.</p><div class="capline">AI workflows &middot; Enablement &middot; Measurement</div></div>
-
+    <div class="qcard">
+      <div class="fn cap">ServiceNow &middot; Finance Operations</div>
+      <h3>Strategic initiatives inside the CFO&rsquo;s operating rhythm</h3>
+      <p>Performing chief-of-staff-level functions for the Office of the CFO, I led cross-functional teams of 10+ per strategic initiative, drove CFO engagements with benchmarking, dependency sequencing, and prioritization, and integrated the finance leadership summit and executive forums into the CFO&rsquo;s operating rhythm.</p>
+      <div class="qm"><span><b>20+</b>CFO engagements</span><span><b>20+</b>executive forums</span><span><b>60<i>%</i></b>higher online engagement</span><span><b>18+</b>VP-and-above updates</span></div>
     </div>
 
-  </div></section>
-
-
-
-  <section id="work" class="sec alt"><div class="wrap">
-
-    <div class="lead cap">Selected Work</div>
-
-    <h2>Programs, operations, and change that delivered results</h2>
-
-    <p class="lede">A focused set of examples across program execution, business operations, enterprise change, AI adoption, and executive communications.</p>
-
-
-
-    <div class="subhead cap">Program Execution &amp; Business Operations</div>
-
-    <div class="quad two">
-
-      <div class="qcard"><div class="fn cap">Visa &middot; Partner Experience</div><h3>A Voice of the Client operating system across 150+ partners</h3><p>Directing business operations programs for a 1,200-person global engineering organization, I established a Voice of the Client operating system across 150+ technology partners, surfacing the functionality, process, and documentation changes behind faster onboarding and fewer defects.</p><div class="qm"><span><b>75<i>%</i></b>faster partner onboarding</span><span><b>50<i>%</i></b>fewer partner-reported defects</span><span><b>150+</b>technology partners</span></div><div class="proofline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Results reached in the first year</div></div>
-
-      <div class="qcard"><div class="fn cap">ServiceNow &middot; Finance Operations</div><h3>Strategic initiatives inside the CFO&rsquo;s operating rhythm</h3><p>Performing chief-of-staff-level functions for the Office of the CFO, I led cross-functional teams of 10+ per strategic initiative, drove CFO engagements with benchmarking, dependency sequencing, and prioritization, and integrated the finance leadership summit and executive forums into the CFO&rsquo;s operating rhythm.</p><div class="qm"><span><b>20+</b>CFO engagements</span><span><b>20+</b>executive forums</span><span><b>60<i>%</i></b>higher online engagement</span><span><b>18+</b>VP-and-above updates</span></div></div>
-
-      <div class="qcard"><div class="fn cap">Palo Alto Networks &middot; Governance &amp; Reporting</div><h3>CIO-level escalations from three to zero</h3><p>Performing chief-of-staff-level functions for the Office of the CIO, I partnered with IT leaders and technical program managers on reporting that gave the C-suite transparency into projects and performance, and redesigned the infrastructure incident management process and communications.</p><div class="qm"><span><b>3&rarr;0</b>quarterly CIO-level escalations</span><span><b>40+</b>IT leaders</span><span><b>20+</b>technical program managers</span></div></div>
-
-      <div class="qcard"><div class="fn cap">Varian &middot; Enterprise Modernization</div><h3>Modernization and CEO town halls across 20+ sites</h3><p>Leading companywide technology adoption, change management, and employee communications with a team of two, I partnered with IT and facilities to install and drive adoption of multicast videoconferencing across 20+ major sites, which enabled quarterly CEO town halls delivered end to end.</p><div class="qm"><span><b>20+</b>major sites</span><span><b>75<i>%</i></b>town hall participation</span><span><b>4<i>%</i></b>engagement lift YoY</span></div></div>
-
+    <div class="qcard">
+      <div class="fn cap">Palo Alto Networks &middot; Governance &amp; Reporting</div>
+      <h3>CIO-level escalations from three to zero</h3>
+      <p>Performing chief-of-staff-level functions for the Office of the CIO, I partnered with IT leaders and technical program managers on reporting that gave the C-suite transparency into projects and performance, and redesigned the infrastructure incident management process and communications.</p>
+      <div class="qm"><span><b>3&rarr;0</b>quarterly CIO-level escalations</span><span><b>40+</b>IT leaders</span><span><b>20+</b>technical program managers</span></div>
     </div>
 
-
-
-    <div class="subhead cap">Enterprise Change &amp; AI Adoption</div>
-
-    <div class="quad two">
-
-      <div class="qcard"><div class="fn cap">Palo Alto Networks &middot; AI Adoption</div><h3>Full adoption in two months instead of six</h3><p>Following the Talon Cyber Security acquisition, I led change management, communications, and enablement for the Prisma Access Browser Customer Zero rollout, in close partnership with its program manager. I trained the Moveworks agentic AI support system to resolve employee questions, wrote the rollout FAQs, and led companywide office hours.</p><div class="qm"><span><b>67<i>%</i></b>less time to adoption</span><span><b>8</b>enterprise functions</span><span><b>2<i> mo</i></b>to full adoption</span></div><div class="proofline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Measured against the previous enterprise rollout</div></div>
-
-      <div class="qcard"><div class="fn cap">Palo Alto Networks &middot; Change Management</div><h3>65 change agents, 15,000 employees, one platform</h3><p>I led change management for a six-month consolidation onto Asana, in close partnership with its program managers, redesigning the operating model for enterprisewide technology adoption, directing change agents across eight functions, and teaching change leads to coach their teams on the platform&rsquo;s AI features.</p><div class="qm"><span><b>15,000</b>employees</span><span><b>65</b>change agents</span><span><b>8</b>functions</span><span><b>100<i>%</i></b>adoption</span></div><div class="proofline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Tracked through quarterly business reviews</div></div>
-
+    <div class="qcard">
+      <div class="fn cap">Varian &middot; Enterprise Modernization</div>
+      <h3>Modernization and CEO town halls across 20+ sites</h3>
+      <p>Leading companywide technology adoption, change management, and employee communications with a team of two, I partnered with IT and facilities to install and drive adoption of multicast videoconferencing across 20+ major sites, which enabled quarterly CEO town halls delivered end to end.</p>
+      <div class="qm"><span><b>20+</b>major sites</span><span><b>75<i>%</i></b>town hall participation</span><span><b>4<i>%</i></b>engagement lift YoY</span></div>
     </div>
 
+  </div>
 
+  <div class="subhead cap">Enterprise Change &amp; AI Adoption</div>
 
-    <div class="subhead cap">Executive &amp; Internal Communications</div>
+  <div class="quad two">
 
-    <div class="quad two">
-
-      <div class="qcard"><div class="fn cap">Intel &middot; Thought Leadership</div><h3>&ldquo;Backroom to the Boardroom&rdquo;</h3><p>I led the campaign for the Intel IT Performance Report, including its podcast, built global live forums that gave employees direct access to IT leadership, and extended the report&rsquo;s first international edition to Intel&rsquo;s supplier community.</p><div class="qm"><span><b>360<i>%</i></b>year-over-year lift</span><span><b>300K+</b>downloads</span><span><b>590K+</b>social impressions</span></div></div>
-
-      <div class="qcard"><div class="fn cap">Visa &middot; Engineering Communications</div><h3>Engineering all-hands rebuilt around live demos</h3><p>Partnering with the SVP of Engineering and seven VPs across a 1,200-person global engineering organization, I rebuilt engineering all-hands and Open Tech Talks around live demos and directed real-time global multicast delivery with IT.</p><div class="qm"><span><b>2s&rarr;4s</b>live demo scores</span><span><b>3</b>major sites</span><span><b>1,200</b>person organization</span></div><div class="proofline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Biggest driver of higher overall experience and attendance</div></div>
-
+    <div class="qcard">
+      <div class="fn cap">Palo Alto Networks &middot; AI Adoption</div>
+      <h3>Full adoption in two months instead of six</h3>
+      <p>Following the Talon Cyber Security acquisition, I led change management, communications, and enablement for the Prisma Access Browser Customer Zero rollout, in close partnership with its program manager. I trained the Moveworks agentic AI support system to resolve employee questions, wrote the rollout FAQs, and led companywide office hours.</p>
+      <div class="qm"><span><b>67<i>%</i></b>less time to adoption</span><span><b>8</b>enterprise functions</span><span><b>2<i> mo</i></b>to full adoption</span></div>
+      <div class="proofline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Measured against the previous enterprise rollout</div>
     </div>
 
-
-
-    <div class="subhead cap">Built 0-to-1</div>
-
-    <div class="quad three">
-
-      <div class="qcard"><div class="fn cap">YamaPay &middot; Founder Advisory</div><h3>A fintech startup&rsquo;s market voice</h3><p>Advised the founding team on executive narrative, brand, and operational strategy, and built a thought-leadership platform from scratch.</p><div class="qm"><span><b>500<i>%+</i></b>YoY social impressions</span></div></div>
-
-      <div class="qcard"><div class="fn cap">IABC Silicon Valley &middot; Board VP</div><h3>A chapter&rsquo;s communications rebuilt end to end</h3><p>As VP of Technology, I led a team of three that modernized the chapter&rsquo;s website and e-marketing, drove event participation, and ran monthly workshops.</p><div class="qm"><span><b>3</b>person team</span><span><b>IABC</b>Leadership Institute scholarship</span></div></div>
-
-      <div class="qcard"><div class="fn cap">Advisory Practice &middot; Peer Learning</div><h3>Workshops and playbooks for AI enablement</h3><p>I facilitate weekly workshops across Connexting, IABC, and Stanford/MIT Venture Lab, and coach project management professionals through PMI.</p><div class="qm"><span><b>40&ndash;50</b>professionals weekly</span><span><b>10+</b>playbooks and guides</span></div></div>
-
+    <div class="qcard">
+      <div class="fn cap">Palo Alto Networks &middot; Change Management</div>
+      <h3>65 change agents, 15,000 employees, one platform</h3>
+      <p>I led change management for a six-month consolidation onto Asana, in close partnership with its program managers, redesigning the operating model for enterprisewide technology adoption, directing change agents across eight functions, and teaching change leads to coach their teams on the platform&rsquo;s AI features.</p>
+      <div class="qm"><span><b>15,000</b>employees</span><span><b>65</b>change agents</span><span><b>8</b>functions</span><span><b>100<i>%</i></b>adoption</span></div>
+      <div class="proofline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Tracked through quarterly business reviews</div>
     </div>
 
+  </div>
 
+  <div class="subhead cap">Executive &amp; Internal Communications</div>
 
-    <div class="subhead cap">Additional Results</div>
+  <div class="quad two">
 
-    <details class="moreproof">
+    <div class="qcard">
+      <div class="fn cap">Intel &middot; Thought Leadership</div>
+      <h3>&ldquo;Backroom to the Boardroom&rdquo;</h3>
+      <p>I led the campaign for the Intel IT Performance Report, including its podcast, built global live forums that gave employees direct access to IT leadership, and extended the report&rsquo;s first international edition to Intel&rsquo;s supplier community.</p>
+      <div class="qm"><span><b>360<i>%</i></b>year-over-year lift</span><span><b>300K+</b>downloads</span><span><b>590K+</b>social impressions</span></div>
+    </div>
 
-      <summary><span class="cap">View more results</span></summary>
+    <div class="qcard">
+      <div class="fn cap">Visa &middot; Engineering Communications</div>
+      <h3>Engineering all-hands rebuilt around live demos</h3>
+      <p>Partnering with the SVP of Engineering and seven VPs across a 1,200-person global engineering organization, I rebuilt engineering all-hands and Open Tech Talks around live demos and directed real-time global multicast delivery with IT.</p>
+      <div class="qm"><span><b>2s&rarr;4s</b>live demo scores</span><span><b>3</b>major sites</span><span><b>1,200</b>person organization</span></div>
+      <div class="proofline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Biggest driver of higher overall experience and attendance</div>
+    </div>
 
-      <div class="compactproof">
+  </div>
 
-        <div class="compactitem"><div class="co cap">Palo Alto Networks</div><p>Partnered with finance and functional leaders on capacity, spend policy, and renewal decisions, helping unlock <b>$6M in renewal savings</b> and reduce cloud spend 40%.</p></div>
+  <div class="subhead cap">Built 0-to-1</div>
 
-        <div class="compactitem"><div class="co cap">ServiceNow</div><p>Led the readiness and enablement model for finance as the <b>400-person early adopter</b> in an eight-week Slack-to-Microsoft Teams migration; it became part of the enterprise standard.</p></div>
+  <div class="quad three">
 
-        <div class="compactitem"><div class="co cap">Palo Alto Networks</div><p>Drove execution of the Cody generative AI coding assistant rollout through support readiness, C-suite reporting, and communications, reaching <b>100% required training</b>.</p></div>
+    <div class="qcard">
+      <div class="fn cap">YamaPay &middot; Founder Advisory</div>
+      <h3>A fintech startup&rsquo;s market voice</h3>
+      <p>Advised the founding team on executive narrative, brand, and operational strategy, and built a thought-leadership platform from scratch.</p>
+      <div class="qm"><span><b>500<i>%+</i></b>YoY social impressions</span></div>
+    </div>
 
-        <div class="compactitem"><div class="co cap">Cisco</div><p>Partnered with the SVP of Software Services and the Chief of Staff on a software portfolio&rsquo;s shift to a subscription buying model, with monthly operating reviews across <b>seven cross-functional teams</b>.</p></div>
+    <div class="qcard">
+      <div class="fn cap">IABC Silicon Valley &middot; Board VP</div>
+      <h3>A chapter&rsquo;s communications rebuilt end to end</h3>
+      <p>As VP of Technology, I led a team of three that modernized the chapter&rsquo;s website and e-marketing, drove event participation, and ran monthly workshops.</p>
+      <div class="qm"><span><b>3</b>person team</span><span><b>IABC</b>Leadership Institute scholarship</span></div>
+    </div>
 
-        <div class="compactitem"><div class="co cap">Intel</div><p>Contributed to an <b>11% lift in IT employee engagement</b> through communications and change leadership.</p></div>
+    <div class="qcard">
+      <div class="fn cap">Advisory Practice &middot; Peer Learning</div>
+      <h3>Workshops and playbooks for AI enablement</h3>
+      <p>I facilitate weekly workshops across Connexting, IABC, and Stanford/MIT Venture Lab, and coach project management professionals through PMI.</p>
+      <div class="qm"><span><b>40&ndash;50</b>professionals weekly</span><span><b>10+</b>playbooks and guides</span></div>
+    </div>
 
-        <div class="compactitem"><div class="co cap">ServiceNow</div><p>A global engagement campaign reached <b>33% over goal</b>, and the 2021 International Women&rsquo;s Day briefing scored <b>4.9 out of 5</b>.</p></div>
+  </div>
 
-        <div class="compactitem"><div class="co cap">Varian</div><p>Facilitated the leadership sessions that defined companywide values from <b>6,000+ employee inputs</b>.</p></div>
+  <div class="subhead cap">Additional Results</div>
 
-        <div class="compactitem"><div class="co cap">Cisco</div><p>Authored SDLC playbooks adopted by <b>36K engineering team members</b> across 16 technology groups and led change communications through four acquisition integrations.</p></div>
+  <details class="moreproof">
 
-      </div>
+    <summary><span class="cap">View more results</span></summary>
 
-    </details>
+    <div class="compactproof">
 
-  </div></section>
+      <div class="compactitem"><div class="co cap">Palo Alto Networks</div><p>Partnered with finance and functional leaders on capacity, spend policy, and renewal decisions, helping unlock <b>$6M in renewal savings</b> and reduce cloud spend 40%.</p></div>
 
+      <div class="compactitem"><div class="co cap">ServiceNow</div><p>Led the readiness and enablement model for finance as the <b>400-person early adopter</b> in an eight-week Slack-to-Microsoft Teams migration; it became part of the enterprise standard.</p></div>
 
+      <div class="compactitem"><div class="co cap">Palo Alto Networks</div><p>Drove execution of the Cody generative AI coding assistant rollout through support readiness, C-suite reporting, and communications, reaching <b>100% required training</b>.</p></div>
 
-  <section id="contact" class="cta"><div class="wrap">
+      <div class="compactitem"><div class="co cap">Cisco</div><p>Partnered with the SVP of Software Services and the Chief of Staff on a software portfolio&rsquo;s shift to a subscription buying model, with monthly operating reviews across <b>seven cross-functional teams</b>.</p></div>
 
-    <div class="cap">Let&rsquo;s Talk</div>
+      <div class="compactitem"><div class="co cap">Intel</div><p>Contributed to an <b>11% lift in IT employee engagement</b> through communications and change leadership.</p></div>
 
-    <p class="pre">Bring me in when the direction is set and the execution still needs to be built: the program structure, the operating rhythm, and the adoption plan.</p>
+      <div class="compactitem"><div class="co cap">ServiceNow</div><p>A global engagement campaign reached <b>33% over goal</b>, and the 2021 International Women&rsquo;s Day briefing scored <b>4.9 out of 5</b>.</p></div>
 
-    <h2>If you&rsquo;re standing up something hard and need it to stick, <span class="g">let&rsquo;s talk.</span></h2>
+      <div class="compactitem"><div class="co cap">Varian</div><p>Facilitated the leadership sessions that defined companywide values from <b>6,000+ employee inputs</b>.</p></div>
 
-    <div class="actions"><a class="btn primary" href="mailto:shalon.maudsley@gmail.com">Start a conversation</a><a class="btn secondary" href="https://linkedin.com/in/shaymaudsley">View LinkedIn</a></div>
+      <div class="compactitem"><div class="co cap">Cisco</div><p>Authored SDLC playbooks adopted by <b>36K engineering team members</b> across 16 technology groups and led change communications through four acquisition integrations.</p></div>
 
-    <div class="contact">shalon.maudsley@gmail.com</div>
+    </div>
+  </details>
 
-  </div></section>
+</div></section>
 
-  <div class="foot"><div class="wrap"><b>MBA &middot; PMP &middot; Prosci Certified</b> &nbsp;|&nbsp; Program Management &middot; Business Operations &middot; Enterprise Change &amp; Adoption &middot; AI Adoption &amp; Enablement</div></div>
+<section id="contact" class="cta"><div class="wrap">
+
+  <div class="cap">Let&rsquo;s Talk</div>
+
+  <p class="pre">Bring me in when the direction is set and the execution still needs to be built: the program structure, the operating rhythm, and the adoption plan.</p>
+
+  <h2>If you&rsquo;re standing up something hard and need it to stick, <span class="g">let&rsquo;s talk.</span></h2>
+
+  <div class="actions">
+    <a class="btn primary" href="mailto:shalon.maudsley@gmail.com">Start a conversation</a>
+    <a class="btn secondary" href="https://linkedin.com/in/shaymaudsley">View LinkedIn</a>
+  </div>
+
+  <div class="contact">shalon.maudsley@gmail.com</div>
+
+</div></section>
+
+<div class="foot"><div class="wrap"><b>MBA &middot; PMP &middot; Prosci Certified</b> &nbsp;|&nbsp; Program Management &middot; Business Operations &middot; Enterprise Change &amp; Adoption &middot; AI Adoption &amp; Enablement</div></div>
 
 </div>
 </body>
